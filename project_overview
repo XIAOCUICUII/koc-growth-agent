@@ -1,0 +1,72 @@
+# 项目总览
+
+## 项目定位
+
+MiroShark 是一个用于群体智能、社交仿真和预测分析的全栈项目。仓库包含 Flask 后端、Vue/Vite 前端、Wonderwall 仿真运行时、部署配置、接口文档和测试脚本。
+
+## 顶层结构
+
+- `.github/`：GitHub Actions 工作流，包含测试和 Docker 镜像构建流程。
+- `backend/`：Python 后端服务、仿真引擎、API、存储层、脚本和测试。
+- `docs/`：英文和中文项目文档，包括安装、配置、API、架构、功能、MCP、模型、可观测性和 Webhook 说明。
+- `frontend/`：Vue 3 + Vite 前端应用，包含页面、组件、路由、API 客户端和静态资源。
+- `.dockerignore`：Docker 构建时忽略的文件规则。
+- `.env.example`：环境变量示例，说明后端、数据库、模型和第三方服务配置。
+- `.gitignore`：Git 忽略规则。
+- `CONTRIBUTING.md` / `CONTRIBUTING.zh-CN.md`：贡献指南。
+- `docker-compose.yml`：本地容器编排配置。
+- `Dockerfile`：应用容器镜像构建配置。
+- `LICENSE`：AGPL-3.0 许可证。
+- `miroshark`：命令行入口脚本。
+- `miroshark-nobg.png`：项目品牌图片资源。
+- `package.json` / `package-lock.json`：根目录 Node 脚本和依赖，主要用于统一启动前后端。
+- `railway.json` / `render.yaml`：Railway 和 Render 部署配置。
+- `README.md`：项目说明、功能介绍和快速开始。
+- `changelog`：中文任务变更记录，后续每次任务完成后追加，不删除旧记录。
+- `project_overview`：当前文件，记录项目结构和主要文件职责，后续每次任务完成后刷新。
+
+## 后端结构
+
+- `backend/app/__init__.py`：创建 Flask 应用并注册 API 蓝图。
+- `backend/app/api/`：HTTP API 路由层，覆盖仿真、图谱、报告、设置、分享、模板、订阅观察等功能。
+- `backend/app/models/`：项目和任务等业务模型。
+- `backend/app/preset_templates/`：预设仿真场景 JSON 模板。
+- `backend/app/prompts/`：提示词注册和多语言提示词内容。
+- `backend/app/services/`：核心业务服务，包括仿真、图谱构建、报告生成、分享卡片、回放、订阅页面、导出和 Webhook。
+- `backend/app/storage/`：Neo4j、实体解析、搜索、嵌入、社区构建和推理轨迹等存储与检索逻辑。
+- `backend/app/utils/`：LLM 客户端、日志、重试、文件解析、URL 抓取、运行摘要和校验工具。
+- `backend/wonderwall/`：内置 Wonderwall 仿真运行时，包含社交平台、社交代理、环境和 Polymarket 仿真模块。
+- `backend/scripts/`：端到端仿真、集成验证、平台桥接、事件注入和辅助工具脚本。
+- `backend/tests/`：后端单元测试和集成测试。
+- `backend/openapi.yaml`：后端 OpenAPI 规范。
+- `backend/pyproject.toml` / `backend/uv.lock`：Python 项目配置和锁定依赖。
+- `backend/requirements.txt`：传统 pip 依赖列表。
+- `backend/run.py`：后端本地启动入口。
+- `backend/mcp_server.py`：MCP 服务入口。
+- `backend/cli.py`：命令行客户端入口。
+
+## 前端结构
+
+- `frontend/index.html`：Vite HTML 入口。
+- `frontend/package.json` / `frontend/package-lock.json`：前端依赖和脚本。
+- `frontend/vite.config.js`：Vite 构建和开发服务器配置。
+- `frontend/public/`：浏览器可直接访问的静态资源和 Service Worker。
+- `frontend/src/main.js`：Vue 应用入口。
+- `frontend/src/App.vue`：应用根组件。
+- `frontend/src/api/`：前端 API 客户端封装。
+- `frontend/src/assets/`：前端内置图片和品牌资源。
+- `frontend/src/components/`：仿真流程、图谱、报告、调试、设置、嵌入分享、趋势和交互组件。
+- `frontend/src/router/`：Vue Router 路由配置。
+- `frontend/src/store/`：轻量状态模块。
+- `frontend/src/utils/`：图表导出、Markdown 渲染、文本处理和 URL 参数工具。
+- `frontend/src/views/`：页面级视图，包括首页、探索、仿真运行、报告、回放、嵌入和对比页面。
+- `frontend/src/i18n.js`：前端多语言文案配置。
+
+## 常用命令
+
+- `npm run setup:all`：安装根目录、前端和后端依赖。
+- `npm run dev`：并行启动后端和前端开发服务。
+- `npm run backend`：启动 Flask 后端。
+- `npm run frontend`：启动 Vite 前端。
+- `npm run build`：构建前端生产包。
+- `cd backend && uv run pytest`：运行后端测试。

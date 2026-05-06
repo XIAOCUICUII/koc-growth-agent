@@ -4,3 +4,4 @@
 - 新增 `project_overview`，梳理当前 MiroShark 项目的目录结构、主要入口和文件职责，方便后续开发者快速接手。
 - 为迁移到个人仓库 `https://github.com/XIAOCUICUII/koc-growth-agent.git` 做准备，后续会保留原始上游仓库引用并将当前项目推送到个人仓库的新分支，避免覆盖目标仓库已有的 `main` 历史。
 - 根据确认改为直接覆盖个人仓库主分支：准备将当前项目历史强制推送到 `https://github.com/XIAOCUICUII/koc-growth-agent.git` 的 `main` 分支，并把本地 `main` 设置为后续主要开发分支。
+- 已完成个人仓库主分支覆盖：`origin/main` 已更新为当前项目历史，本地 `main` 已改为跟踪 `origin/main`，后续可直接在主分支按个人节奏开发和推送。

@@ -4,6 +4,13 @@
 
 MiroShark 是一个用于群体智能、社交仿真和预测分析的全栈项目。仓库包含 Flask 后端、Vue/Vite 前端、Wonderwall 仿真运行时、部署配置、接口文档和测试脚本。
 
+## 仓库与分支状态
+
+- 当前个人仓库远端为 `origin`：`https://github.com/XIAOCUICUII/koc-growth-agent.git`。
+- 原始 MiroShark 仓库保留为 `upstream`：`https://github.com/aaronjmars/MiroShark.git`，用于后续需要时参考或同步上游。
+- 当前主要开发分支为 `main`，后续按个人节奏直接在个人仓库主分支上迭代。
+- `miroshark-import` 是迁移过程中的临时导入分支，主分支覆盖完成后不再作为主要开发入口。
+
 ## 顶层结构
 
 - `.github/`：GitHub Actions 工作流，包含测试和 Docker 镜像构建流程。
